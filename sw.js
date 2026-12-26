@@ -1,0 +1,4 @@
+/* お知らせを出すだけ。ページの保存（キャッシュ）はしない */
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{let n={};try{n=(e.data.json()||{}).notification||{}}catch(x){}e.waitUntil(self.registration.showNotification(n.title||'お知らせ',{body:n.body||'',tag:n.tag||'home',icon:'icon-192.png',lang:'ja',data:{u:n.navigate||'./'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data||{}).u||'./',self.registration.scope).href;if(new URL(u).origin!==self.location.origin)return;e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async l=>{for(const c of l)if(c.url.startsWith(self.registration.scope)){try{await c.focus();const r=await c.navigate(u);if(r)return}catch(x){}}return self.clients.openWindow(u)}))});

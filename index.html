@@ -265,7 +265,7 @@ a.sec{text-decoration:none;color:inherit}a.sec .h>.i{width:18px;height:18px}
 <div id="toast" role="status"></div>
 <script>
 'use strict';
-const PRE='hm-',VER='2026.12.27a',V0={p:''};
+const PRE='hm-',VER='2026.12.27b',V0={p:''};
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const lget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ldel=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -433,7 +433,7 @@ const Xsv=(vb,p,x='')=>`<svg viewBox="${vb}" fill="none" stroke="#3d4466" stroke
 const Xw=d=>['SUN','MON','TUE','WED','THU','FRI','SAT'][pd(d).getDay()];
 function dinner(){if(!APPS.cook)return'';const m=meal(today()),it=arr(m&&m.items),r=it[0]&&rcp(it[0].r),nm=it.map(x=>(rcp(x.r)||{}).name||x.n).filter(Boolean).map(x=>str(x,40));return`<a class="sec din" href="/cook/"><div class="h">${h2('Dinner','今日のごはん',I('r'))}</div>${it.length?`<div class="box dn"><span class="pt">${thumb(r,'56px',56,44)}</span><b>${esc(nm.join('・'))}</b>${av(m.cook,26)}</div>`:'<div class="box one">まだ決まっていません</div>'}</a>`}
 /* 1日ぶんの予定。色は Days のラベルと同じ */
-function day(d,en,ja,max){const l=evs(d),n=l.length>max?max-1:max;return`<div class="dy"><div class="h">${h2(en,ja)}</div>${l.length?l.slice(0,n).map(e=>`<div class="e"><span class="tm">${e.tm}</span><span class="br" style="--c:${e.c}"><b>${esc(e.t)}</b>${e.w.map(w=>av(w,22)).join('')}</span></div>`).join('')+(l.length>n?`<span class="no">ほか ${l.length-n}件</span>`:''):`<span class="no">${evAt||EV.length?'予定はありません':'読み込み中…'}</span>`}</div>`}
+function day(d,en,ja,max){const l=evs(d),n=l.length>max?max-1:max;return`<div class="dy"><div class="h">${h2(en,ja)}</div>${l.length?l.slice(0,n).map(e=>`<div class="e"><span class="tm">${!e.all&&e.s<d?'つづき':e.tm}</span><span class="br" style="--c:${e.c}"><b>${esc(e.t)}</b>${e.w.map(w=>av(w,22)).join('')}</span></div>`).join('')+(l.length>n?`<span class="no">ほか ${l.length-n}件</span>`:''):`<span class="no">${evAt||EV.length?'予定はありません':'読み込み中…'}</span>`}</div>`}
 /* 同期のようす：ふだんは日付の横に小さく、つながらない時だけ1行で知らせる */
 function stat(){const e=$('stat');if(!e)return;const w=mode==='slow',n=ENGS.reduce((a,x)=>a+x.ob.length,0),h=syncAt?p2(new Date(syncAt).getHours())+':'+p2(new Date(syncAt).getMinutes()):'',home=e.classList.contains('st1'),tx=mode==='loading'||mode==='cache'?'読み込み中…':n?'保存中…':home?h:'同期ずみ '+h,sl='つながりにくいです。変更はこの端末に残っています';
  e.innerHTML=`<i class="dot${w?' w':''}"></i><span class="g">${w?home?'':sl:tx}</span>`;e.setAttribute('aria-label',w?sl:'同期 '+tx);const b=$('slow');if(b){b.hidden=!w;b.textContent=sl}}
